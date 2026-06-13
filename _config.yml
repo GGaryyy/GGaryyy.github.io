@@ -1,0 +1,16 @@
+title: "Gary — AI Security Research"
+description: "Notes and research on AI / LLM security: trust-hierarchy injection, agentic attack surfaces, and defenses."
+theme: minima
+author:
+  name: Gary
+github_username: GGaryyy
+lang: en
+
+# Minima nav (optional — lists these pages in the header)
+header_pages:
+  - about.md
+
+# Don't process these
+exclude:
+  - README.md
+  - vendor
