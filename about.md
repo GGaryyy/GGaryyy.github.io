@@ -4,7 +4,7 @@ title: About
 permalink: /about/
 ---
 
-Gary (**GGaryyy** on GitHub) — AI/ML Engineering Team Lead, pivoting to AI security research as of 2026.
+Chuan Peng (Gary, **GGaryyy** on GitHub) — AI/ML Engineering Team Lead, pivoting to AI security research as of 2026.
 
 This site collects first-party research on LLM / AI security: trust-hierarchy injection
 (L2-L3), agentic attack surfaces, and practical defense architectures, backed by hands-on
