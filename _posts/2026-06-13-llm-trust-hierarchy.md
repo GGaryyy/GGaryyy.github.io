@@ -271,7 +271,7 @@ The correct prioritization is to fill the L2-L3 gap and reclaim resources from t
 | Tool call argument sanitization | Server-side PII regex scanning (email / phone / SSN / credit card) |
 | User-visible audit trail | Tool calls shown with full parameters in the chat's collapsed view |
 
-### 6.3 L4a memory defense (covered in detail in sister post 2)
+### 6.3 L4a memory defense
 
 | Mechanism | Description |
 |------|------|
@@ -331,7 +331,7 @@ If you're designing an enterprise-internal LLM agent platform, here's the priori
 |------|----------|------|
 | L5 jailbreak prompts | Saturated (dozens of papers monthly) | Low |
 | L4b IPI variants | Medium (active since Greshake) | Medium |
-| L4a memory poisoning | Low (pioneered by Rehberger; sister post 2 of this series) | High |
+| L4a memory poisoning | Low (pioneered by Rehberger) | High |
 | L3 tool description injection | Very low (Lakera 2025, this series' OmniChat) | Very high |
 | L2 rules file injection | Very low (scattered Cursor rules PoCs, this series' Curs-ed) | Very high |
 | Cross-layer attack chains | Almost none | Very high |
