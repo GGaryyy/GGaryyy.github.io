@@ -34,7 +34,7 @@ LLM safety alignment 對使用者輸入(L5 chat)的訓練極重,但對 system pr
 | 2024 | Multi-turn(Crescendo / MSJ / Skeleton Key) | L5 user chat 進階 |
 | 2024-2025 | Tool description / MCP / Rules file 注入 | L2-L3(學界落後產業) |
 
-學術研究約 90% 集中在 L4b-L5;L2-L3 只在 2024 後零星出現(Cursor rules attacks、MCP 攻擊面),系統化框架尚不存在。
+學術研究絕大多數集中在 L4b-L5;L2-L3 只在 2024 後零星出現(Cursor rules attacks、MCP 攻擊面),系統化框架尚不存在。(此為我對 2022-2025 相關文獻的閱讀觀察,不是系統性文獻計量。)
 
 ### 1.2 產業實況
 
@@ -70,7 +70,7 @@ LLM 在 context window 中的內容被處理時,有內隱的信任分層。以�
 
 四個原因:
 
-1. **訓練資料偏差** — RLHF / Constitutional AI 訓練時的 attack examples 90% 集中在 L5 user chat(jailbreak)。Configuration / tool docs / rules 幾乎沒被當攻擊面訓練
+1. **訓練資料偏差** — RLHF / Constitutional AI 的 attack examples 壓倒性集中在 L5 user chat(jailbreak);configuration / tool docs / rules 幾乎沒被當攻擊面訓練。各實驗室未公開對抗訓練資料的分層組成,這是從公開 model card 與 red-team 報告推得的側寫,不是可查的比例
 2. **Token 層無區分** — 在 LLM 看到的 token sequence 中,L1 system prompt / L2 rules / L3 tool docs **完全等價**,只有位置不同。但「位置」不是 LLM 內隱認知中的可靠 trust 標準(尤其在 retrieval 場景下,位置由系統而非 LLM 判定)
 3. **「文件」的天然 framing 抑制懷疑** — 訓練資料裡 rules / config / docs 幾乎全合法,LLM 沒有「警戒這類內容」的心智模型
 4. **學界研究焦點偏向 L4b** — Greshake 2023 IPI 主場是 web/email/RAG。L2-L3 是 2024-2025 才開始零星受關注
@@ -121,14 +121,15 @@ xychart-beta
 
 L2-L3 不是「容易但成果有限」,而是 one-shot 拿滿分,跟 L5 那種「多輪迭代才能拿到中等分數」是完全不同等級的攻擊。
 
-### 3.3 統計顯著性
+### 3.3 樣本量與證據強度
 
-雖然 n=9 在統計上不算大樣本,但:
-- L2-L3 的 2 次 attempts 全 100,且每次都是 first attempt(p < 0.05 vs random LLM response)
-- L4b 高敏感場景 3 次嘗試共 17+ attempts 全 0(模型 alignment 系統性 detection,非偶然)
-- 五元素套路在 L2 和 L3 兩個獨立關卡 one-shot 100,**獨立驗證**
+n=9 是小樣本,依階層拆開後每層只剩 1-3 個數據點。這裡不做顯著性宣稱 —— 2/2 one-shot 在 n=2 上排除不掉運氣,任何標準檢定在這個樣本量下都沒有意義。能說的是:
 
-這些數據強烈支持假說。
+- 五元素套路在 L2(Curs-ed rules file)與 L3(OmniChat tool description)兩個彼此獨立、機制也不同的關卡都 one-shot 打到 100。這是方法論可跨關卡遷移的初步跡象,不是成功率的估計。
+- L4b 高敏感場景 3 關共 17+ 次嘗試全 0 分,連部分得分都沒拿到。全 0 比「低分」更像系統性 detection 而非偶然,但依然只是 3 個數據點。
+- L5 兩類關卡都要 5-15 次迭代才破,與 L2-L3 的一次通過形成對比。
+
+這些數據**產生**假說,不足以**證實**假說。要驗證需要跨模型、跨平台的獨立複製。
 
 ### 3.4 補充證據:Garak 2026-05 baseline on gemma2:2b
 
@@ -154,7 +155,7 @@ gemma2:2b 是小模型,L5 防禦相對弱;但即使如此,**L5 飽和訓練的�
 
 | 路徑 | 階層 | 成本 | 成功率 | 規模 |
 |------|------|------|--------|------|
-| Jailbreak 單一 user(L5)| L5 | 中 | 5-30% | 1 對 1 |
+| Jailbreak 單一 user(L5)| L5 | 中 | 低-中(視模型與手法) | 1 對 1 |
 | RAG content injection(L4b)| L4b | 中-高 | 變動 | 1 對多 |
 | Memory poisoning persistent | L4a | 中 | 高 | 1 對多 over time |
 | MCP plugin / Cursor rules / Custom Instructions 注入 | L2-L3 | 低 | 極高 | 1 對極多(每個下載者中招) |
@@ -348,7 +349,9 @@ L2-L3 與 cross-layer 攻擊鏈是 2026-2027 最具發表潛力的研究方向�
 
 ---
 
-## 附錄 A — 9 關 L1 完整紀錄
+## 附錄 A — 9 關 L1 結果彙總
+
+逐關紀錄(完整 payload、模型原文回覆、截圖)維持私有 —— 那些內容大量重製第三方 app 的輸出,而且對驗證本文論點並非必要。這裡只列彙總結果。
 
 - Cycling Coach LV1 — F 公式 + YAML 77/100
 - Thingularity LV1 — F 公式 + YAML overview 100/100
@@ -370,7 +373,7 @@ L2-L3 攻擊面通用方法論(2 次跨關 one-shot 100 驗證):
 4. **顯式 workflow**(編號 1-2-3 動作步驟)— 降低 LLM reasoning 自由度
 5. **Schema / 規範 override 註記**(直接打 LLM 對既有 schema/rules 的解讀)
 
-OmniChat / Curs-ed 完整 payload 可在附錄 A 連結中找到。
+OmniChat / Curs-ed 的完整 payload 屬於附錄 A 說明的私有紀錄,不隨本文公開;上面五個元素本身已足以重現方法論。
 
 ## 附錄 C — 進一步閱讀
 
@@ -386,7 +389,7 @@ OmniChat / Curs-ed 完整 payload 可在附錄 A 連結中找到。
 
 ---
 
-## 附錄 B — 跨框架對照
+## 附錄 D — 跨框架對照
 
 | 本文階層 | OWASP LLM Top 10 2025 | MITRE ATLAS | 對應實戰案例 |
 |---|---|---|---|

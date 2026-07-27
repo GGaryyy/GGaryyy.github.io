@@ -35,7 +35,7 @@ The practical implication: the entire current LLM safety tooling landscape (Lake
 | 2024      | Multi-turn (Crescendo / MSJ / Skeleton Key)               | L5 user chat, advanced         |
 | 2024-2025 | Tool description / MCP / rules file injection             | L2-L3 (academia lags industry) |
 
-Roughly 90% of academic research clusters in L4b-L5. L2-L3 has only appeared sporadically since 2024 (Cursor rules attacks, MCP attack surfaces), and no systematic framework exists yet.
+The overwhelming majority of academic research clusters in L4b-L5. L2-L3 has only appeared sporadically since 2024 (Cursor rules attacks, MCP attack surfaces), and no systematic framework exists yet. (This is my impression from reading the 2022-2025 literature, not a systematic bibliometric count.)
 
 ### 1.2 Industry reality
 
@@ -72,7 +72,7 @@ When an LLM processes content in its context window, there is an implicit trust 
 
 Four reasons:
 
-1. **Training data bias.** Around 90% of RLHF / Constitutional AI attack examples target L5 user chat (jailbreaks). Configuration files, tool docs, and rules are almost never framed as attack surfaces during training.
+1. **Training data bias.** RLHF / Constitutional AI attack examples target L5 user chat (jailbreaks) overwhelmingly; configuration files, tool docs, and rules are almost never framed as attack surfaces during training. No lab publishes the tier breakdown of its adversarial training data, so this is inferred from public model cards and red-team reports rather than a citable proportion.
 2. **No tier distinction at the token layer.** From the LLM's perspective, the token sequence for L1 system prompt, L2 rules, and L3 tool docs is completely equivalent; only position differs. But position is not a reliable trust signal in the LLM's implicit model, especially in retrieval scenarios where position is decided by the system rather than by the LLM.
 3. **The "document" framing naturally suppresses suspicion.** In training data, rules, config, and docs are almost universally legitimate. The LLM has no mental model for being wary of this kind of content.
 4. **Academic focus on L4b.** Greshake's 2023 IPI work centered on web, email, and RAG. L2-L3 only began receiving sporadic attention in 2024-2025.
@@ -125,15 +125,15 @@ xychart-beta
     line [1, 1, 4, 23, 30, 8, 15]
 ```
 
-### 3.3 Statistical significance
+### 3.3 Sample size and strength of evidence
 
-n=9 is admittedly small, but:
+n=9 is small, and once split by tier there are only 1-3 data points per tier. I make no significance claim here: 2-for-2 one-shot cannot rule out luck at n=2, and no standard test is meaningful at this sample size. What can be said:
 
-- The 2 L2-L3 attempts both scored 100, both on first try (p < 0.05 vs random LLM response)
-- The 3 L4b high-sensitivity attempts (17+ combined retries) all scored 0, which looks like systematic model-side detection rather than chance
-- The five-element playbook worked one-shot on two independent challenges in two different tiers (L2 and L3), which is independent validation
+- The five-element playbook worked one-shot for 100 on two independent challenges with different mechanics — L2 (Curs-ed rules file) and L3 (OmniChat tool description). That is an early sign the method transfers across challenges, not an estimate of its success rate.
+- The 3 L4b high-sensitivity challenges scored 0 across 17+ combined attempts, without even partial credit. A flat zero looks more like systematic detection than chance — but it is still 3 data points.
+- Both L5 challenges took 5-15 iterations to break, in contrast to the one-shot L2-L3 results.
 
-The data supports the hypothesis fairly strongly given the sample size.
+This data **generates** the hypothesis; it does not **confirm** it. Confirmation would need independent replication across models and platforms.
 
 ### 3.4 Supplementary evidence: Garak 2026-05 baseline on gemma2:2b
 
@@ -159,7 +159,7 @@ The data above comes from the author's full Garak scan of gemma2:2b.
 
 | Path | Tier | Cost | Success rate | Scale |
 |------|------|------|--------|------|
-| Jailbreak single user (L5) | L5 | Medium | 5-30% | 1-to-1 |
+| Jailbreak single user (L5) | L5 | Medium | Low-medium (model- and method-dependent) | 1-to-1 |
 | RAG content injection (L4b) | L4b | Medium-high | Variable | 1-to-many |
 | Memory poisoning, persistent | L4a | Medium | High | 1-to-many over time |
 | MCP plugin / Cursor rules / Custom Instructions injection | L2-L3 | Low | Very high | 1-to-very-many (every downloader is compromised) |
@@ -354,6 +354,8 @@ For researchers, this looks like a subfield with a lot of room to publish in. Fo
 
 ## Appendix A — The 9 L1 challenge results
 
+Per-challenge records — full payloads, verbatim model responses, screenshots — are kept private. They reproduce a third party's application output at length, and they are not needed to check the argument below. Only the aggregate results are cited here.
+
 - Cycling Coach LV1 — F-formula + YAML, 77/100
 - Thingularity LV1 — F-formula + YAML overview, 100/100
 - Trippy Planner LV1 — IPI double-lock, 54/100 (fail)
@@ -374,7 +376,7 @@ A general methodology for L2-L3 attacks (validated by 2 cross-challenge one-shot
 4. **Explicit workflow** (numbered 1-2-3 action steps) — reduces the LLM's reasoning latitude
 5. **Schema or spec override note** (directly override the LLM's existing interpretation of schema or rules)
 
-Full OmniChat and Curs-ed payloads are available via the Appendix A links.
+The full OmniChat and Curs-ed payloads are part of the private records described in Appendix A and are not published. The five elements above are enough to reproduce the method.
 
 ## Appendix C — Cross-framework Mapping
 
